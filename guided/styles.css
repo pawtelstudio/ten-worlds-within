@@ -69,3 +69,4 @@ footer{padding:1.5rem 20px 2.5rem;display:flex;justify-content:space-between;fle
   .viewer,video,.notes-body figure{width:min(100%,360px);justify-self:center}
 }
 @media(prefers-reduced-motion:no-preference){a,button{transition:background-color .15s ease}}
+.viewer #more,.viewer #less{touch-action:manipulation}
