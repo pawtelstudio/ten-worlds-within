@@ -43,6 +43,6 @@ The guided viewer fetches local assets over HTTP. Opening the HTML file directly
 
 ## Credits and use
 
-Concept, art direction, choice of transitions and review by **Pawtel Studio**. AI tools assisted with the illustrations. OpenAI Codex assisted with the renderer, spatial viewer, passport and verification. The music and effects were synthesized for this project.
+Concept, art direction, choice of transitions and review by **Pawtel Studio**. AI tools assisted with the illustrations, renderer, spatial viewer, passport and verification. The music and effects were synthesized for this project.
 
 This repository contains the browser exhibition and viewing copies. No open-source or asset reuse license is granted. Please contact Pawtel Studio before reusing the illustrations, films, stamps or soundtrack.
