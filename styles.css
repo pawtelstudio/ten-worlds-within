@@ -85,3 +85,4 @@ footer{padding:1.5rem 20px 2.5rem;display:flex;justify-content:space-between;fle
 @media(max-width:720px){.viewer{width:min(100%,360px)}.toolbar button{padding:.35rem .6rem}}
 
 .view:not([data-ready]) canvas { visibility:hidden }
+.viewer #more,.viewer #less{touch-action:manipulation}
