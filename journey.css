@@ -1,0 +1,66 @@
+/* The passport slip on the cover is a sample. The live count belongs to Explore. */
+.hero{padding-block:clamp(54px,7vw,94px) clamp(86px,9vw,140px)}
+.hero .question{max-width:34ch;line-height:1.55}
+.cover{height:clamp(430px,60vh,570px);width:min(97%,357px);transform:rotate(3deg);border:6px solid #f3e7d4;box-shadow:0 12px 48px #050e1db5}
+.cover .atlas{object-position:center 55%}
+.sample{position:absolute;bottom:-8%;left:-17%;width:103%;padding:5.5% 6%;background:#fffaf0;color:var(--ink);box-shadow:0 10px 24px #0e162a50;outline:1px solid #c6b18f;outline-offset:-6px;transform:rotate(-9deg)}
+.sample-title{display:flex;align-items:baseline;justify-content:space-between;font:clamp(1.05rem,2vw,1.52rem)/1.1 var(--serif);letter-spacing:-.04em;padding-bottom:4%;border-bottom:1px solid #d6cab7}
+.sample-title small{font:600 clamp(.56rem,.79vw,.68rem)/1.2 system-ui;letter-spacing:.025em}
+.sample-marks{display:flex;justify-content:space-between;padding-top:4%}
+.sample-marks img{width:31%;height:auto;transform:rotate(-6deg)}
+.sample-marks img:nth-child(2){transform:rotate(10deg)}
+.sample-marks img:nth-child(3){transform:rotate(2deg)}
+.tour-link{text-decoration-thickness:1px}
+.tour-link span{display:inline-block;margin-right:4px;text-decoration:none}
+#passport{position:relative;padding-inline:6px 10px;gap:6px}
+.seal-slot{width:35px;height:32px;display:grid;place-items:center;pointer-events:none}
+.seal-slot>*{grid-area:1/1}
+.seal-slot img{display:block;width:34px;height:32px;object-fit:contain;transform:rotate(-5deg)}
+#passport.stamped .seal-slot svg{visibility:hidden}
+.viewer .tools #passport.stamped{color:var(--ink);background:#fff7e4;border-color:#a8844a}
+@media(prefers-reduced-motion:no-preference){
+  #passport.stamped #new-seal{animation:stamp-impression 1.86s ease-out both}
+  @keyframes stamp-impression{0%{opacity:0;transform:scale(1.14) rotate(-8deg)}10%,83%{opacity:1;transform:scale(1) rotate(-5deg)}100%{opacity:0;transform:scale(1) rotate(-5deg)}}
+}
+.tour{background:var(--night);color:var(--paper);padding:clamp(42px,6.6vw,92px) 20px}
+.tour-inner{max-width:1040px;margin:auto}
+.tour-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2.1rem}
+.tour-heading>p{max-width:34ch;color:#f2e4d7;margin:0}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;color:#ffc48f;font-weight:600;margin:0 0 .85rem}
+.tour h2{font-size:clamp(2.4rem,4.1vw,4.1rem)}
+#tour-film{width:100%;height:auto;aspect-ratio:16/9;border:1px solid #af9267}
+.tour details{margin-top:1.4rem;font-size:.92rem}
+.tour details p{max-width:75ch;color:#efe0d5}
+.tour .original-link{margin:1rem 0 0}
+.tour a{color:#ffd4a8}
+.tour :focus-visible,.hero :focus-visible{outline-color:#ffbf78}
+@media(max-width:900px){
+ .tour-heading{display:block;margin-bottom:1.4rem}
+ .tour-heading>p{margin-top:1rem;max-width:55ch}
+}
+@media(max-width:720px){
+ .hero{padding-block:36px 64px;gap:36px}
+ .cover{width:min(80%,340px);height:min(78vw,360px);align-self:center;transform:rotate(2deg) translateX(5%)}
+ .sample{width:100%;left:-14%;bottom:-10%;padding:5% 6%}
+ .sample-marks img{width:28%}
+ .sample-title{font-size:clamp(.97rem,4.6vw,1.35rem)}
+ .masthead nav{max-width:248px;column-gap:1rem}
+ .hero .actions{gap:.9rem 1.15rem;font-size:.91rem}
+ .hero .primary{padding:.75rem .84rem;gap:.45rem}
+ .tour{padding-inline:16px}
+}
+@media(max-width:385px){
+ .masthead{padding-inline:12px}
+ .masthead nav{column-gap:10px}
+ .masthead nav a{font-size:.72rem}
+ #passport{gap:4px;padding-inline:3px 6px}
+ .seal-slot{width:30px}
+ .seal-slot img{width:30px}
+ .actions .tour-link span{display:none}
+}
+@media(max-width:354px){
+ .brand img{width:78px}
+ .hero .actions{font-size:.85rem;gap:.8rem}
+ .sample-title small{font-size:.51rem}
+ .sample-title{font-size:.93rem}
+}

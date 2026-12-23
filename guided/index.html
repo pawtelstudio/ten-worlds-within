@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A film and interactive journey by Pawtel Studio. Zoom into the illustration and follow ten connected worlds.">
+  <title>Guided Journey · Ten Worlds Within · Pawtel Studio</title>
+  <link rel="icon" href="assets/studio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/journey.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#explore">Skip to Explore</a>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Pawtel Studio, top of page"><img src="assets/studio.svg" alt="Pawtel Studio"></a>
+    <nav aria-label="Main"><a href="../#explore">Back to True Explore</a><a href="#watch">Watch</a><a href="#notes">Behind the scenes</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="byline">A film and interactive journey by Pawtel Studio</p>
+        <h1 id="title">Ten Worlds<br><em>Within</em></h1>
+        <p class="question">How many worlds can hide inside a single detail?</p>
+        <div class="actions"><a class="primary" href="#explore">Start exploring <span aria-hidden="true">↓</span></a><a href="#watch">Watch the film</a></div>
+      </div>
+      <figure class="cover"><img src="assets/poster.webp" alt="A hand poised to zoom into a tiny boat on a mountain lake inside a gold frame" width="720" height="1280" fetchpriority="high"></figure>
+    </section>
+    <section class="explore" id="explore" aria-labelledby="explore-title">
+      <div class="explore-inner split">
+        <div>
+          <h2 id="explore-title">Guided Journey</h2>
+          <p class="lead" id="explore-lead">Follow a fixed path through the atlas at your own pace. To collect stamps, <a href="../#explore">return to True Explore</a>.</p>
+          <p class="muted" id="help">Scroll, drag vertically or pinch on the image. Use the slider, the + and − buttons, or the arrow keys to move at your own pace.</p>
+          <details class="hint"><summary>Need a hint?</summary><p id="hint">Look at the illustrated arch in the atlas.</p></details>
+        </div>
+        <div class="viewer">
+          <div class="view" id="view" aria-busy="false">
+            <img id="start" src="assets/start.webp" alt="" width="720" height="1280" loading="lazy">
+            <canvas id="scene" width="720" height="1280" tabindex="0" role="img" aria-label="Travel illustration. Focus here and use the arrow keys to zoom." aria-describedby="help">Use the Zoom position slider below to navigate. Canvas displays the changing views.</canvas>
+            <p class="status" id="status" role="status" hidden></p>
+          </div>
+          <div class="toolbar" aria-label="Zoom controls">
+            <button type="button" id="less" aria-label="Zoom out">−</button>
+            <label for="depth" class="sr">Zoom position</label>
+            <input id="depth" type="range" min="0" max="1000" value="0" aria-describedby="help">
+            <button type="button" id="more" aria-label="Zoom in">+</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+          <p id="position" class="muted position">Start of journey</p>
+          <p id="announce" class="sr" aria-live="polite"></p>
+          <noscript><p>Explore requires JavaScript. You can still watch the complete film.</p></noscript>
+        </div>
+      </div>
+    </section>
+    <section class="feature split" id="watch" aria-labelledby="watch-title">
+      <div>
+        <h2 id="watch-title">Watch</h2>
+        <p class="film-title">One Journey Leads to Another</p>
+        <p>One minute, ten transitions and the original soundtrack. Follow the gestures in the finished film, then take the same journey at your own pace.</p>
+        <label class="loop"><input id="loop" type="checkbox" checked> Loop the film</label>
+        <details><summary>Film and sound description</summary><p>An open atlas takes us through an Italian street, a mountain lake and a bookshop, then on to tiled streets, a courtyard, the desert, lakes and gardens. A raindrop reveals Galway. A lit window closes the loop back to the atlas. Piano and scene-specific sounds carry the transitions. There is no dialogue.</p></details>
+      </div>
+      <video id="film" controls loop playsinline preload="none" width="1080" height="1920" poster="assets/poster.webp" aria-label="One Journey Leads to Another, the full film">
+        <source src="assets/one-journey.mp4" type="video/mp4">
+        <p><a href="assets/one-journey.mp4">Open the Full HD film</a></p>
+      </video>
+    </section>
+    <section class="notes" id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Behind the scenes</h2>
+      <p class="lead">Each world starts as a detail in the frame before it. The route follows the point where a detail becomes a place.</p>
+      <div class="notes-body">
+        <figure><img id="comparison" src="assets/process-scene.webp" alt="An overhead view of a wooden boat on turquoise water, rendered without the hand" width="720" height="1280" loading="lazy"><figcaption id="caption">Same camera frame, with the hand layer omitted.</figcaption></figure>
+        <div>
+          <h3>A detail becomes a destination</h3>
+          <p>Matching the position and scale of a detail across each join lets the next illustration emerge without a hard cut. The last window leads back to the first atlas.</p>
+          <h3>One camera, two experiences</h3>
+          <p>In the film, the hand is composited on its own layer. Explore uses the same scene rendering with that layer omitted. Your gestures control the depth, with room to pause or go back.</p>
+          <button type="button" id="compare" aria-pressed="false">Show the film frame</button>
+          <h3>Making and checking the journey</h3>
+          <p>Pawtel Studio led the concept and creative direction, selected the transitions and evaluated the results. OpenAI Codex assisted with the renderer, the interactive site and technical checks on motion, decoding and the loop.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Pawtel Studio</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

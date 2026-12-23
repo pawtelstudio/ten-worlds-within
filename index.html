@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore an illustrated atlas. Zoom into hidden details and collect ten passport stamps on a journey back to the first page.">
+  <title>Ten Worlds Within · Pawtel Studio</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ten Worlds Within">
+  <meta property="og:description" content="Find ten hidden worlds inside an atlas. Each one leaves a stamp in your passport.">
+  <meta property="og:url" content="https://pawtelstudio.github.io/ten-worlds-within/">
+  <meta property="og:image" content="https://pawtelstudio.github.io/ten-worlds-within/assets/cover.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="An illustrated arch on the Italian coast beside an open travel passport.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/studio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="passport.css">
+  <script src="layout.js" defer></script>
+  <script src="apertures.js" defer></script>
+  <script src="passport.js" defer></script>
+  <script src="hints.js" defer></script>
+  <script src="explore.js" defer></script>
+  <script src="films.js" defer></script>
+  <link rel="stylesheet" href="journey.css">
+</head>
+<body>
+  <a class="skip" href="#explore">Skip to True Explore</a>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Pawtel Studio, top of page"><img src="assets/studio.svg" alt="Pawtel Studio"></a>
+    <nav aria-label="Main"><a href="#explore">True Explore</a><a href="#tour">Passport film</a><a href="#watch">Watch</a><a href="#notes">Behind the scenes</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="byline">An interactive journey by Pawtel Studio</p>
+        <h1 id="title">Ten Worlds<br><em>Within</em></h1>
+        <p class="question">Find the arch on the map. Zoom through it to earn your first passport stamp.</p>
+        <div class="actions"><a class="primary" href="#explore">Start exploring <span aria-hidden="true">↓</span></a><a class="tour-link" href="#tour"><span aria-hidden="true">▷</span> Watch the 60s tour</a></div>
+      </div>
+      <figure class="cover">
+        <img class="atlas" src="plates/01/base.webp" alt="An atlas open to Italy on a café table. A tiny arch marks a point on the coast." width="648" height="1152" fetchpriority="high">
+        <figcaption class="sample">
+          <span class="sample-title"><span>Travel <i>Passport</i></span><small>10 stamps to collect</small></span>
+          <span class="sample-marks" aria-hidden="true">
+            <img width="80" height="74" src="stamps/arch.svg" alt="">
+            <img width="80" height="74" src="stamps/lake.svg" alt="">
+            <img width="80" height="74" src="stamps/books.svg" alt="">
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="explore" id="explore" aria-labelledby="explore-title">
+      <div class="explore-inner split">
+        <div>
+          <h2 id="explore-title">True Explore</h2>
+          <p class="lead">Start on Italy’s north-west coast. Follow the hidden details from one world to the next. Each discovery adds a stamp to your passport.</p>
+          <p class="muted" id="help">Place the cursor over a detail and use the wheel, or pinch around it. Drag to move the image. With the keyboard, use + and − to zoom and the arrows to pan.</p>
+          <p class="muted">Open <strong>Passport</strong> to see your stamps. This browser remembers them when local storage is available.</p>
+          <p><a href="guided/#explore">Follow the guided route</a> without collecting stamps.</p>
+        </div>
+        <div class="viewer" id="viewer">
+          <div class="tools">
+            <details class="hint"><summary>Need a hint?</summary><p id="hint" aria-live="polite">Find the illustrated arch on the atlas page.</p></details>
+            <button type="button" id="passport" aria-haspopup="dialog" aria-controls="journal">
+              <span class="seal-slot" aria-hidden="true"><img id="new-seal" width="34" height="32" alt="" hidden><svg width="20" height="23" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="2" y="1.5" width="18" height="23" rx="2.5"/><circle cx="11" cy="11" r="5.6"/><ellipse cx="11" cy="11" rx="2.45" ry="5.6"/><path d="M5.4 11h11.2M6.5 20h9"/></svg></span>
+              Passport <span id="tally">0/10</span>
+            </button>
+          </div>
+          <div class="view" id="view">
+            <img id="start" src="plates/01/base.webp" alt="" width="648" height="1152" loading="lazy">
+            <canvas id="scene" width="720" height="1280" tabindex="0" role="img" aria-label="The atlas. Use plus and minus to zoom and arrow keys to pan." aria-describedby="help">The interactive view requires Canvas and JavaScript. The film below follows the complete route.</canvas>
+            <p class="status" id="status" role="status" hidden></p>
+          </div>
+          <div class="toolbar" aria-label="Explore controls">
+            <button type="button" id="less" aria-label="Zoom out">−</button>
+            <button type="button" id="more" aria-label="Zoom in">+</button>
+            <button type="button" id="back" disabled>Back</button>
+            <button type="button" id="reset">Reset</button>
+            <button type="button" id="full" aria-pressed="false">Full screen</button>
+          </div>
+          <dialog id="journal" aria-labelledby="journal-title" aria-describedby="passport-info">
+            <div class="binding">
+              <div class="book-top">
+                <img src="assets/eye.svg" width="39" height="25" alt="">
+                <span>Ten Worlds <i>Within</i></span>
+                <button id="close-book" type="button" aria-label="Close passport" autofocus>×</button>
+              </div>
+              <div class="paper">
+                <div class="page-head">
+                  <h3 id="journal-title">Travel <i>Passport</i></h3>
+                  <div class="count"><span id="stamp-count">0 / 10</span> <span>Stamps</span></div>
+                </div>
+                <ol id="marks" aria-label="Travel stamps"></ol>
+                <div class="inscription" id="passport-info"></div>
+              </div>
+              <div class="book-end">
+                <span id="save-state">Saved in this browser</span>
+                <button id="clear" type="button">Clear stamps</button>
+              </div>
+              <div class="confirm" hidden>
+                <div>
+                  <h3>Clear all stamps?</h3>
+                  <p>This clears your collection on this device. Your current view will stay the same.</p>
+                  <button type="button" id="keep">Keep stamps</button>
+                  <button type="button" id="erase">Clear all stamps</button>
+                </div>
+              </div>
+            </div>
+          </dialog>
+          <p id="earned" class="sr" role="status" aria-atomic="true"></p>
+          <p id="position" class="sr" aria-live="polite"></p>
+          <noscript><p>Explore requires JavaScript. The full film is available below.</p></noscript>
+        </div>
+      </div>
+    </section>
+    <section id="tour" class="tour" aria-labelledby="tour-title">
+      <div class="tour-inner">
+        <div class="tour-heading">
+          <div><p class="eyebrow">01:00 · Passport film</p>
+          <h2 id="tour-title">A page full of stamps</h2></div>
+          <p>Watch the journey unfold beside the passport. To collect stamps of your own, <a href="#explore">try True Explore</a>.</p>
+        </div>
+        <video id="tour-film" controls playsinline preload="none" width="1920" height="1080" poster="assets/passport-tour.jpg" aria-label="Ten Worlds Within, the one-minute passport tour" aria-describedby="tour-description">
+          <source src="assets/passport-tour.mp4" type="video/mp4">
+          <p><a href="assets/passport-tour.mp4">Open the passport film</a></p>
+        </video>
+        <details><summary>Film and sound description</summary><p id="tour-description">On the right, a continuous zoom follows an arch on a map, a framed lake and a postcard. The route leads through a bookshop, Lisbon, a courtyard, the Sahara and Mount Fuji to a garden in Japan. A drop of water reveals Galway, where an open atlas brings us back to Italy. On the left, each discovery leaves a stamp on the page. Piano, ambient sounds and ten soft stamp impressions accompany the film. There is no speech.</p></details>
+        <p class="original-link"><a href="#watch">Watch the original film with hand gestures ↓</a></p>
+      </div>
+    </section>
+    <section class="feature split" id="watch" aria-labelledby="watch-title">
+      <div>
+        <h2 id="watch-title">Watch</h2>
+        <p class="film-title">One Journey Leads to Another</p>
+        <p>In the original film, a hand guides you through all ten worlds. Watch for the tiny reflection beneath the red rail.</p>
+        <label class="loop"><input id="loop" type="checkbox" checked> Loop the film</label>
+        <details><summary>Film and sound description</summary><p>An atlas leads to a street, a mountain lake and a bookshop, then through courtyards, desert and gardens. A raindrop reveals Galway. A lit window closes the loop back to the atlas. The film has piano and environmental sound without dialogue.</p></details>
+      </div>
+      <video id="film" controls loop playsinline preload="none" width="1080" height="1920" poster="assets/poster.webp" aria-label="One Journey Leads to Another, the full film">
+        <source src="guided/assets/one-journey.mp4" type="video/mp4">
+        <p><a href="guided/assets/one-journey.mp4">Open the Full HD film</a></p>
+      </video>
+    </section>
+    <section class="notes" id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Behind the scenes</h2>
+      <p class="lead">The same small detail serves two roles. It belongs to the illustration in front of you and opens a view into the world beyond.</p>
+      <div class="notes-body">
+        <figure><img id="comparison" src="assets/process-scene.webp" alt="The illustrated boat seen from above" width="720" height="1280" loading="lazy"><figcaption id="caption">The film camera frame with the hand layer omitted.</figcaption></figure>
+        <div>
+          <h3>A camera you can steer</h3>
+          <p>The point between your fingers becomes the centre of magnification. You can move sideways, linger on the paper or return to an earlier view. The original film still follows its authored camera path.</p>
+          <h3>One illustration, several depths</h3>
+          <p>The browser draws image tiles and brings in finer detail as you get closer. Each new scene fits inside a detail in the previous one. The view stays in place while the finer tiles load.</p>
+          <h3>How it was made</h3>
+          <p>Pawtel Studio led the concept and creative direction, chose the transitions and reviewed the result. AI tools helped create the illustrations. OpenAI Codex assisted with the renderer, interactive viewer, passport and technical tests.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Pawtel Studio</span><a href="#top">Back to top</a></footer>
+</body>
+</html>
